@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Amazon Review Checker</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      min-width: 300px; 
+      padding: 10px;
+    }
+    h3 {
+      margin: 0 0 15px 0;
+      color: #232f3e;
+    }
+    .section {
+      margin-bottom: 12px;
+      padding: 8px;
+      border-radius: 4px;
+      background: #f8f9fa;
+    }
+    .section-title {
+      font-size: 0.85em;
+      font-weight: bold;
+      color: #555;
+      margin-bottom: 6px;
+    }
+    label {
+      font-size: 0.9em;
+      display: block;
+      margin: 4px 0;
+    }
+    input[type="number"], input[type="text"], textarea, select {
+      width: 100%;
+      padding: 4px;
+      border: 1px solid #ddd;
+      border-radius: 3px;
+      box-sizing: border-box;
+    }
+    textarea {
+      resize: vertical;
+    }
+    select {
+      margin-top: 4px;
+      font-size: 0.9em;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #ff9900;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #e88600;
+    }
+    #result { 
+      font-weight: bold; 
+      margin-top: 12px; 
+      padding: 10px;
+      border-radius: 4px;
+      text-align: center;
+    }
+    .genuine {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    .fake {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+  </style>
+</head>
+<body>
+  <h3>🕵️‍♀️ Review Checker</h3>
+  
+  <!-- Model Selection -->
+  <div class="section">
+    <div class="section-title">🤖 AI Model</div>
+    <select id="modelSelect">
+      <option value="logistic_regression">📈 Logistic Regression (Best)</option>
+      <option value="distilbert">🧠 DistilBERT (Accurate)</option>
+      <option value="random_forest">🌲 Random Forest (Fast)</option>
+    </select>
+  </div>
+  
+  <!-- Review Input -->
+  <div class="section">
+    <div class="section-title">📝 Review</div>
+    <textarea id="review" rows="4" placeholder="Enter review text..."></textarea>
+  </div>
+  
+  <!-- Features -->
+  <div class="section">
+    <div class="section-title">⚙️ Features</div>
+    <label><input type="checkbox" id="hasImage"> Has Image</label>
+    <label><input type="checkbox" id="verified"> Verified Purchase</label>
+    <label>Helpful Votes: <input type="number" id="helpful" min="0" value="0" style="width:60px"></label>
+    <label>Rating: <input type="number" id="overall" min="1" max="5" step="0.1" value="5" style="width:60px"></label>
+  </div>
+  
+  <!-- Settings -->
+  <div class="section">
+    <div class="section-title">🔧 Settings</div>
+    <label>Confidence: <input type="number" id="confidence" min="0" max="1" step="0.05" value="0.80" style="width:70px"></label>
+    <label>Min Length: <input type="number" id="minLength" min="1" value="12" style="width:70px"> words</label>
+    <label>Legit Boost: <input type="number" id="legitBoost" min="0" max="0.5" step="0.01" value="0.10" style="width:70px"></label>
+  </div>
+  
+  <button id="checkBtn">🔍 Analyze Review</button>
+  <div id="result"></div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>

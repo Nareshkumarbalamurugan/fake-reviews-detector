@@ -1,0 +1,19 @@
+{
+  "model_name": "fake_review_rf",
+  "model_version": "1.0.0",
+  "description": "RandomForestClassifier trained to detect fake product reviews. Expects TF-IDF features plus five numeric features.",
+  "created_by": "repo-maintainer",
+  "created_at": "2025-09-21T00:00:00Z",
+  "artifacts": [
+    "tfidf_vectorizer.pkl",
+    "fake_review_rf.pkl"
+  ],
+  "input_schema": {
+    "review": "string",
+    "review_length": "int",
+    "has_image": "0|1",
+    "verified": "0|1",
+    "helpful": "number",
+    "overall": "number"
+  }
+}
